@@ -1,0 +1,18 @@
+#ifndef CHESS_RULES_H
+#define CHESS_RULES_H
+
+#include <vector>
+#include "Move.h"
+#include "Position.h"
+
+class Rules {
+public:
+    bool isSquareAttacked(const Position& position, int square, Color attackerColor) const;
+    bool isInCheck(const Position& position, Color color) const;
+    std::vector<Move> generatePseudoLegalMoves(const Position&) const;
+    std::vector<Move> generateLegalMoves(const Position&) const;
+    bool isLegalMove(const Position&, const Move&) const;
+};
+
+
+#endif //CHESS_RULES_H
