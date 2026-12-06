@@ -12,6 +12,8 @@ public:
     std::vector<Move> generatePseudoLegalMoves(const Position&) const;
     std::vector<Move> generateLegalMoves(const Position&) const;
     bool isLegalMove(const Position&, const Move&) const;
+    bool isCheckmate(const Position& position) const;
+    bool isStalemate(const Position& position) const;
 };
 
 

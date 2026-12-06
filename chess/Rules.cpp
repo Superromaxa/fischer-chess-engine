@@ -573,3 +573,13 @@ bool Rules::isLegalMove(const Position& position, const Move& move) const {
     }
     return false;
 }
+
+bool Rules::isCheckmate(const Position& position) const {
+    return isInCheck(position, position.getMoveSide()) &&
+           generateLegalMoves(position).empty();
+}
+
+bool Rules::isStalemate(const Position& position) const {
+    return !isInCheck(position, position.getMoveSide()) &&
+           generateLegalMoves(position).empty();
+}

@@ -308,6 +308,55 @@ void testCastlingLegality() {
     }
 }
 
+void testGameEndDetection() {
+    Rules rules;
+
+    // White is in check and has no legal move: checkmate.
+    {
+        Board board;
+        board.placePiece(Piece(Color::White, PieceType::King), 0);
+        board.placePiece(Piece(Color::Black, PieceType::Queen), 9);
+        board.placePiece(Piece(Color::Black, PieceType::King), 18);
+        Position position(board, Color::White);
+
+        assert(rules.isInCheck(position, Color::White));
+        assert(rules.generateLegalMoves(position).empty());
+        assert(rules.isCheckmate(position));
+        assert(!rules.isStalemate(position));
+    }
+
+    // White is not in check but has no legal move: stalemate.
+    {
+        Board board;
+        board.placePiece(Piece(Color::White, PieceType::King), 0);
+        board.placePiece(Piece(Color::Black, PieceType::King), 10);
+        board.placePiece(Piece(Color::Black, PieceType::Queen), 17);
+        Position position(board, Color::White);
+
+        assert(!rules.isInCheck(position, Color::White));
+        assert(rules.generateLegalMoves(position).empty());
+        assert(!rules.isCheckmate(position));
+        assert(rules.isStalemate(position));
+    }
+
+    // White is in check but can escape to b1, so the game is not over.
+    {
+        Board board;
+        board.placePiece(Piece(Color::White, PieceType::King), 0);
+        board.placePiece(Piece(Color::Black, PieceType::Rook), 56);
+        board.placePiece(Piece(Color::Black, PieceType::King), 18);
+        Position position(board, Color::White);
+
+        assert(rules.isInCheck(position, Color::White));
+        assert(containsMove(
+            rules.generateLegalMoves(position),
+            Move(0, 1, MoveType::Basic)
+        ));
+        assert(!rules.isCheckmate(position));
+        assert(!rules.isStalemate(position));
+    }
+}
+
 int main() {
     testSquareAttacked();
     testCheckDetection();
@@ -315,5 +364,6 @@ int main() {
     testLegalMoveFiltering();
     testEnPassantKingSafety();
     testCastlingLegality();
+    testGameEndDetection();
     return 0;
 }
