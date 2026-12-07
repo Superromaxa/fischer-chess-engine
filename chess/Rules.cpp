@@ -572,7 +572,7 @@ bool Rules::isLegalMove(const Position& position, const Move& move) const {
         }
     }
     return false;
-}
+} // too long
 
 bool Rules::isCheckmate(const Position& position) const {
     return isInCheck(position, position.getMoveSide()) &&
@@ -582,4 +582,26 @@ bool Rules::isCheckmate(const Position& position) const {
 bool Rules::isStalemate(const Position& position) const {
     return !isInCheck(position, position.getMoveSide()) &&
            generateLegalMoves(position).empty();
+}
+
+PositionStatus Rules::getStatus(const Position& position) const {
+    std::optional<int> whiteKing = position.getKingSquare(Color::White);
+    std::optional<int> blackKing = position.getKingSquare(Color::Black);
+    if (!whiteKing.has_value() || !blackKing.has_value()) {
+        return PositionStatus::Invalid;
+    }
+
+    bool inCheck = isInCheck(position, position.getMoveSide());
+    std::vector<Move> legalMoves = generateLegalMoves(position);
+    if (!inCheck && legalMoves.empty()) {
+        return PositionStatus::Stalemate;
+    }
+    if (inCheck && legalMoves.empty()) {
+        return PositionStatus::Checkmate;
+    }
+    if (inCheck) {
+        return PositionStatus::Check;
+    }
+
+    return PositionStatus::Ongoing;
 }

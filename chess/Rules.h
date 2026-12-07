@@ -5,6 +5,14 @@
 #include "Move.h"
 #include "Position.h"
 
+enum class PositionStatus {
+    Invalid,
+    Ongoing,
+    Check,
+    Checkmate,
+    Stalemate
+};
+
 class Rules {
 public:
     bool isSquareAttacked(const Position& position, int square, Color attackerColor) const;
@@ -14,6 +22,7 @@ public:
     bool isLegalMove(const Position&, const Move&) const;
     bool isCheckmate(const Position& position) const;
     bool isStalemate(const Position& position) const;
+    PositionStatus getStatus(const Position&) const;
 };
 
 

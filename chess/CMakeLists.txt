@@ -10,7 +10,8 @@ add_library(chess_core
         Board.cpp
         Move.cpp
         Position.cpp
-        Rules.cpp)
+        Rules.cpp
+        Game.cpp)
 
 target_include_directories(chess_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
