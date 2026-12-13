@@ -471,6 +471,14 @@ bool Rules::isSquareAttacked(const Position& position, int square, Color attacke
     return false;
 }
 
+std::vector<bool> Rules::getAllAttacks(const Position& position, Color attackerColor) const {
+    std::vector<bool> attacks(64, false);
+    for (int square = 0; square < 64; ++square) {
+        attacks[square] = isSquareAttacked(position, square, attackerColor);
+    }
+    return attacks;
+}
+
 bool Rules::isInCheck(const Position& position, Color color) const {
     std::optional<int> kingPosition = position.getKingSquare(color);
     if (!kingPosition.has_value()) {

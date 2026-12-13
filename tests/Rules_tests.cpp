@@ -113,6 +113,25 @@ void testCheckDetection() {
     assert(!rules.isInCheck(position, Color::Black));
 }
 
+void testAllAttacks() {
+    Rules rules;
+    Board board;
+    board.placePiece(Piece(Color::White, PieceType::King), 4);
+    board.placePiece(Piece(Color::White, PieceType::Rook), 0);
+    board.placePiece(Piece(Color::Black, PieceType::King), 60);
+    Position position(board);
+
+    const std::vector<bool> whiteAttacks = rules.getAllAttacks(position, Color::White);
+    const std::vector<bool> blackAttacks = rules.getAllAttacks(position, Color::Black);
+
+    assert(whiteAttacks.size() == 64);
+    assert(blackAttacks.size() == 64);
+    assert(whiteAttacks[8]);
+    assert(whiteAttacks[5]);
+    assert(blackAttacks[52]);
+    assert(!blackAttacks[8]);
+}
+
 void testPseudoLegalMoves() {
     Rules rules;
 
@@ -360,6 +379,7 @@ void testGameEndDetection() {
 int main() {
     testSquareAttacked();
     testCheckDetection();
+    testAllAttacks();
     testPseudoLegalMoves();
     testLegalMoveFiltering();
     testEnPassantKingSafety();
