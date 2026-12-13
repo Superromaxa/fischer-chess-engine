@@ -12,7 +12,8 @@ add_library(chess_core
         src/Position.cpp
         src/Rules.cpp
         src/Game.cpp
-        src/PositionEncoder.cpp)
+        src/PositionEncoder.cpp
+        src/MoveEncoder.cpp)
 
 add_library(chess::core ALIAS chess_core)
 
@@ -35,3 +36,4 @@ add_chess_test(Position_tests)
 add_chess_test(Rules_tests)
 add_chess_test(Game_tests)
 add_chess_test(PositionEncoder_tests)
+add_chess_test(MoveEncoder_tests)
