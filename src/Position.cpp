@@ -102,8 +102,23 @@ void CastlingRights::revokeAll(Color color) {
 
 Position::Position(): board{}, enPassant(), castlingRights{} {}
 
-Position::Position(const Board& board, Color moveSide, CastlingRights castlingRights)
-    : board(board), moveSide(moveSide), castlingRights(castlingRights) {
+Position::Position(
+    const Board& board,
+    Color moveSide,
+    CastlingRights castlingRights,
+    int halfmoveClock,
+    int fullmoveNumber
+    ) : board(board),
+        moveSide(moveSide),
+        castlingRights(castlingRights),
+        halfmoveClock(halfmoveClock),
+        fullmoveNumber(fullmoveNumber) {
+    if (halfmoveClock < 0) {
+        throw std::invalid_argument("Halfmove clock cannot be negative");
+    }
+    if (fullmoveNumber < 1) {
+        throw std::invalid_argument("Fullmove number must be positive");
+    }
     for (int i = 0; i < 64; ++i) {
         if (board.getPiece(i).has_value() && board.getPiece(i)->getType() == PieceType::King && board.getPiece(i)->getColor() == Color::White) {
             whiteKingSquare = i;

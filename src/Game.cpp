@@ -99,6 +99,42 @@ std::string positionKey(const Position& position) {
     return key;
 }
 
+bool hasInsufficientMaterial(const Position& position) {
+    int knights = 0;
+    int bishops = 0;
+    std::optional<int> bishopSquareColor;
+
+    for (int index = 0; index < 64; ++index) {
+        const std::optional<Piece> piece = position.getBoard().getPiece(index);
+        if (!piece.has_value() || piece->getType() == PieceType::King) {
+            continue;
+        }
+
+        switch (piece->getType()) {
+            case PieceType::Knight:
+                ++knights;
+                break;
+            case PieceType::Bishop: {
+                ++bishops;
+                const int squareColor = (index / 8 + index % 8) % 2;
+                if (!bishopSquareColor.has_value()) {
+                    bishopSquareColor = squareColor;
+                } else if (*bishopSquareColor != squareColor) {
+                    return false;
+                }
+                break;
+            }
+            default:
+                return false;
+        }
+    }
+
+    if (knights == 0) {
+        return true;
+    }
+    return knights == 1 && bishops == 0;
+}
+
 }
 
 Game::Game() : position(createClassicalPosition()) {
@@ -133,10 +169,20 @@ void Game::updateStatus() {
             return;
     }
 
+    if (hasInsufficientMaterial(position)) {
+        gameStatus = GameStatus::DrawByInsufficientMaterial;
+        return;
+    }
+
     const std::string key = positionKey(position);
     const auto occurrence = states.find(key);
     if (occurrence != states.end() && occurrence->second >= 3) {
         gameStatus = GameStatus::DrawByRepetition;
+        return;
+    }
+
+    if (position.getHalfMoveClock() >= 100) {
+        gameStatus = GameStatus::DrawByFiftyMoveRule;
         return;
     }
 
@@ -147,6 +193,9 @@ const Position& Game::getPosition() const {
     return position;
 }
 std::vector<Move> Game::getLegalMoves() const {
+    if (gameStatus != GameStatus::Ongoing) {
+        return {};
+    }
     return rules.generateLegalMoves(position);
 }
 bool Game::makeMove(const Move& move) {

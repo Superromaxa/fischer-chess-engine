@@ -46,7 +46,13 @@ private:
 
 public:
     Position();
-    Position(const Board& board, Color moveSide = Color::White, CastlingRights castlingRights = CastlingRights{});
+    Position(
+        const Board& board,
+        Color moveSide = Color::White,
+        CastlingRights castlingRights = CastlingRights{},
+        int halfmoveClock = 0,
+        int fullmoveNumber = 1
+    );
     const Board& getBoard() const;
     Color getMoveSide() const;
     std::optional<int> getEnPassant() const;
